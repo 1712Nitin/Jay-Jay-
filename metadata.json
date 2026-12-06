@@ -1,0 +1,6 @@
+{
+  "name": "Master Kissan",
+  "description": "Real-time agricultural IoT monitoring dashboard integrating ESP32 soil moisture and BH1750 light sensors with Supabase and Open-Meteo weather intelligence.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,203 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", "Noto Sans Devanagari", "Noto Sans Gurmukhi", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Devanagari", "Noto Sans Gurmukhi", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* ==========================================================================
+   MASTER KISSAN DESIGN SYSTEM — 3 CURATED THEMES
+   1. forest-glass (Default): Amazon Jungle Through Glass
+   2. dark-forest: Nocturnal Canopy
+   3. light-natural: Sunlit Botanical Greenhouse
+   ========================================================================== */
+
+:root,
+[data-theme="forest-glass"] {
+  --mk-page-bg: #0c2216;
+  --mk-scrim: linear-gradient(180deg, rgba(6, 22, 13, 0.24) 0%, rgba(7, 24, 14, 0.34) 60%, rgba(5, 19, 11, 0.44) 100%);
+  --mk-backdrop-opacity: 1;
+  --mk-glass: rgba(10, 33, 20, 0.56);
+  --mk-glass-hover: rgba(14, 42, 26, 0.68);
+  --mk-glass-subtle: rgba(16, 45, 28, 0.48);
+  --mk-glass-solid: rgba(10, 31, 19, 0.90);
+  --mk-input-bg: rgba(5, 18, 11, 0.42);
+  --mk-glass-border: rgba(210, 238, 219, 0.22);
+  --mk-glass-divider: rgba(210, 238, 219, 0.14);
+  --mk-glass-highlight: rgba(255, 255, 255, 0.11);
+  --mk-shadow: 0 12px 36px -12px rgba(4, 14, 8, 0.55);
+
+  --mk-text: #f3f9f5;
+  --mk-text-muted: #c2d9c9;
+  --mk-text-soft: #9bb8a4;
+
+  --mk-accent: #2f8556;
+  --mk-accent-strong: #236b43;
+  --mk-accent-soft: rgba(74, 168, 114, 0.2);
+  --mk-accent-text: #a7e6bf;
+
+  --mk-status-good-bg: rgba(34, 128, 75, 0.24);
+  --mk-status-good-border: rgba(122, 219, 163, 0.35);
+  --mk-status-good-text: #bbf2d1;
+
+  --mk-status-warn-bg: rgba(194, 120, 22, 0.26);
+  --mk-status-warn-border: rgba(250, 204, 118, 0.38);
+  --mk-status-warn-text: #fde2a6;
+
+  --mk-status-crit-bg: rgba(185, 42, 42, 0.28);
+  --mk-status-crit-border: rgba(252, 165, 165, 0.38);
+  --mk-status-crit-text: #fecaca;
+
+  --mk-status-water-bg: rgba(24, 118, 158, 0.28);
+  --mk-status-water-border: rgba(125, 211, 252, 0.35);
+  --mk-status-water-text: #bae6fd;
+
+  --mk-chart-grid: rgba(210, 238, 219, 0.14);
+  --mk-chart-axis: #c2d9c9;
+  --mk-chart-line: #7de0a6;
+  --mk-chart-sim: #9fb7a7;
+}
+
+[data-theme="dark-forest"] {
+  --mk-page-bg: #06110b;
+  --mk-scrim: linear-gradient(180deg, rgba(5, 13, 9, 0.80) 0%, rgba(5, 14, 9, 0.88) 100%);
+  --mk-backdrop-opacity: 0.75;
+  --mk-glass: rgba(11, 24, 17, 0.82);
+  --mk-glass-hover: rgba(15, 31, 22, 0.92);
+  --mk-glass-subtle: rgba(16, 33, 23, 0.72);
+  --mk-glass-solid: rgba(9, 20, 14, 0.96);
+  --mk-input-bg: rgba(4, 12, 8, 0.55);
+  --mk-glass-border: rgba(176, 214, 189, 0.14);
+  --mk-glass-divider: rgba(176, 214, 189, 0.10);
+  --mk-glass-highlight: rgba(255, 255, 255, 0.05);
+  --mk-shadow: 0 14px 38px -14px rgba(0, 0, 0, 0.72);
+
+  --mk-text: #ebf3ed;
+  --mk-text-muted: #b0c6b7;
+  --mk-text-soft: #859e8d;
+
+  --mk-accent: #2b7a4e;
+  --mk-accent-strong: #20603c;
+  --mk-accent-soft: rgba(65, 152, 102, 0.18);
+  --mk-accent-text: #95d9b0;
+
+  --mk-status-good-bg: rgba(31, 114, 67, 0.24);
+  --mk-status-good-border: rgba(110, 205, 148, 0.3);
+  --mk-status-good-text: #b2ebd0;
+
+  --mk-status-warn-bg: rgba(180, 108, 18, 0.25);
+  --mk-status-warn-border: rgba(245, 190, 96, 0.34);
+  --mk-status-warn-text: #fce0a2;
+
+  --mk-status-crit-bg: rgba(170, 36, 36, 0.28);
+  --mk-status-crit-border: rgba(248, 148, 148, 0.34);
+  --mk-status-crit-text: #fecaca;
+
+  --mk-status-water-bg: rgba(20, 104, 142, 0.28);
+  --mk-status-water-border: rgba(112, 198, 240, 0.32);
+  --mk-status-water-text: #bae6fd;
+
+  --mk-chart-grid: rgba(176, 214, 189, 0.11);
+  --mk-chart-axis: #b0c6b7;
+  --mk-chart-line: #6bd196;
+  --mk-chart-sim: #8ba393;
+}
+
+[data-theme="light-natural"] {
+  --mk-page-bg: #eef3ec;
+  --mk-scrim: linear-gradient(180deg, rgba(241, 246, 239, 0.72) 0%, rgba(235, 242, 232, 0.82) 100%);
+  --mk-backdrop-opacity: 0.52;
+  --mk-glass: rgba(255, 255, 255, 0.82);
+  --mk-glass-hover: rgba(255, 255, 255, 0.94);
+  --mk-glass-subtle: rgba(241, 246, 239, 0.82);
+  --mk-glass-solid: rgba(255, 255, 255, 0.97);
+  --mk-input-bg: rgba(243, 247, 241, 0.95);
+  --mk-glass-border: rgba(25, 68, 42, 0.16);
+  --mk-glass-divider: rgba(25, 68, 42, 0.10);
+  --mk-glass-highlight: rgba(255, 255, 255, 0.65);
+  --mk-shadow: 0 10px 30px -12px rgba(20, 48, 31, 0.12);
+
+  --mk-text: #13251a;
+  --mk-text-muted: #415b4b;
+  --mk-text-soft: #5f7969;
+
+  --mk-accent: #1f5e3b;
+  --mk-accent-strong: #17492d;
+  --mk-accent-soft: rgba(31, 94, 59, 0.11);
+  --mk-accent-text: #1b5434;
+
+  --mk-status-good-bg: rgba(22, 130, 69, 0.11);
+  --mk-status-good-border: rgba(22, 130, 69, 0.28);
+  --mk-status-good-text: #165e35;
+
+  --mk-status-warn-bg: rgba(180, 95, 14, 0.11);
+  --mk-status-warn-border: rgba(180, 95, 14, 0.28);
+  --mk-status-warn-text: #92400e;
+
+  --mk-status-crit-bg: rgba(185, 28, 28, 0.10);
+  --mk-status-crit-border: rgba(185, 28, 28, 0.26);
+  --mk-status-crit-text: #991b1b;
+
+  --mk-status-water-bg: rgba(14, 116, 144, 0.11);
+  --mk-status-water-border: rgba(14, 116, 144, 0.28);
+  --mk-status-water-text: #0e5a70;
+
+  --mk-chart-grid: rgba(25, 68, 42, 0.10);
+  --mk-chart-axis: #415b4b;
+  --mk-chart-line: #1f5e3b;
+  --mk-chart-sim: #6e8275;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: var(--mk-page-bg);
+    color: var(--mk-text);
+  }
+
+  body {
+    background-color: var(--mk-page-bg);
+    color: var(--mk-text);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.mk-glass {
+  background: var(--mk-glass);
+  border: 1px solid var(--mk-glass-border);
+  box-shadow: var(--mk-shadow), inset 0 1px 0 0 var(--mk-glass-highlight);
+  backdrop-filter: blur(14px) saturate(1.18);
+  -webkit-backdrop-filter: blur(14px) saturate(1.18);
+}
+
+.mk-glass-subtle {
+  background: var(--mk-glass-subtle);
+  border: 1px solid var(--mk-glass-border);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.mk-glass-solid {
+  background: var(--mk-glass-solid);
+  border: 1px solid var(--mk-glass-border);
+  box-shadow: var(--mk-shadow);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
