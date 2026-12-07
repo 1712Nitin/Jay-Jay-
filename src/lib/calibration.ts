@@ -14,8 +14,8 @@ import {
 
 export const DEFAULT_CALIBRATION: CalibrationConfig = {
   airThresholdRaw: 4090,
-  dryRaw: 4075,
-  wetRaw: 1900,
+  dryRaw: 4000,
+  wetRaw: 1500,
 };
 
 export const CROP_THRESHOLDS: Record<'tulsi' | 'wheat', CropMoistureThresholds> = {
@@ -137,7 +137,9 @@ export function getSmoothedLatestMoisture(
   const windowChronological = readingsDesc
     .slice(0, 6)
     .reverse()
-    .map((r) => calibrateSoilMoisture(r.soil_raw, config).moisturePct);
+    .map((r) => calibrateSoilMoisture(r.soil_raw, config))
+    .filter((cal) => !cal.isAirExposed)
+    .map((cal) => cal.moisturePct);
   const smoothed = smoothSoilSeries(windowChronological, 0.35, 12);
 
   return {

@@ -21,15 +21,18 @@ test('calibrateSoilMoisture handles air reading 4095 cleanly without negative va
   assert.equal(air.isAirExposed, true);
   assert.equal(air.moisturePct, 0);
 
-  const dry = calibrateSoilMoisture(4075);
+  const dry = calibrateSoilMoisture(4000);
   assert.equal(dry.isAirExposed, false);
   assert.equal(dry.moisturePct, 0);
 
-  const tulsiWet = calibrateSoilMoisture(2400);
-  assert.ok(tulsiWet.moisturePct > 74 && tulsiWet.moisturePct < 80);
+  const tenPct = calibrateSoilMoisture(3750);
+  assert.equal(tenPct.moisturePct, 10);
 
-  const wheatVeryWet = calibrateSoilMoisture(2000);
-  assert.ok(wheatVeryWet.moisturePct > 94 && wheatVeryWet.moisturePct <= 100);
+  const fiftyPct = calibrateSoilMoisture(2750);
+  assert.equal(fiftyPct.moisturePct, 50);
+
+  const wet100 = calibrateSoilMoisture(1500);
+  assert.equal(wet100.moisturePct, 100);
 
   const overSaturated = calibrateSoilMoisture(1200);
   assert.equal(overSaturated.moisturePct, 100);

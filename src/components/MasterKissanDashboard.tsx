@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { AIReviewReport, ThemeMode } from '../types/telemetry';
 import { TRANSLATIONS } from '../i18n/translations';
 import { useMasterKissanData } from '../hooks/useMasterKissanData';
+import { DEFAULT_CALIBRATION } from '../lib/calibration';
 import { AIReviewApiError, requestFieldAIReview } from '../services/aiReviewService';
 import { RainforestBackground } from './RainforestBackground';
 import { TopBar, type ActivePage } from './TopBar';
@@ -106,11 +107,7 @@ export function MasterKissanDashboard() {
         cropEntry: selectedCropEntry,
         latestReading: latestDisplayReading,
         moistureAssessment,
-        calibration: {
-          airThresholdRaw: 3900,
-          dryRaw: 3500,
-          wetRaw: 1450,
-        },
+        calibration: DEFAULT_CALIBRATION,
         lightState,
         weather,
         dailyAggregates: history.dailySummaries,

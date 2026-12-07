@@ -234,6 +234,15 @@ export function SoilMoistureTile({
         </div>
 
         <div className="relative h-3 w-full overflow-hidden rounded-full bg-black/25">
+          {/* 10% level tick dividers */}
+          {[10, 20, 30, 40, 50, 60, 70, 80, 90].map((pct) => (
+            <div
+              key={pct}
+              className="pointer-events-none absolute inset-y-0 w-px bg-white/20"
+              style={{ left: `${pct}%` }}
+              aria-hidden="true"
+            />
+          ))}
           {/* Ideal crop window highlight */}
           <div
             className="absolute inset-y-0 rounded-full bg-emerald-400/35 border-x border-emerald-300/60"
@@ -253,10 +262,10 @@ export function SoilMoistureTile({
             />
           )}
         </div>
-        <div className="mt-1 flex justify-between text-[11px] tabular-nums text-[var(--mk-text-soft)]">
-          <span>0%</span>
-          <span>50%</span>
-          <span>100%</span>
+        <div className="mt-1.5 flex justify-between text-[9.5px] sm:text-[11px] tabular-nums text-[var(--mk-text-soft)]">
+          {[0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100].map((pct) => (
+            <span key={pct}>{pct}%</span>
+          ))}
         </div>
       </div>
     </article>

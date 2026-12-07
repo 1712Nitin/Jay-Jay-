@@ -11,6 +11,7 @@ import type {
 import {
   DEFAULT_DEVICE_ID,
   clearLocalDemoReadings,
+  fetchLatestReading,
   fetchSixDayReadings,
   submitTestEsp32Reading,
   subscribeToSensorReadings,
@@ -167,6 +168,20 @@ export function useMasterKissanData(deviceId: string = DEFAULT_DEVICE_ID) {
     }
   }, [theme]);
 
+  const mergeIncomingReading = useCallback((incoming: SensorReading) => {
+    setRawDbReadings((prev) => {
+      const exists = prev.some(
+        (r) => r.id === incoming.id || r.created_at === incoming.created_at,
+      );
+      if (exists) return prev;
+      return [incoming, ...prev]
+        .sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at))
+        .slice(0, 2000);
+    });
+    setNowMs(Date.now());
+    setReadingsLoading(false);
+  }, []);
+
   const loadReadings = useCallback(async () => {
     const res = await fetchSixDayReadings(deviceId);
     setRawDbReadings(res.readings);
@@ -174,6 +189,13 @@ export function useMasterKissanData(deviceId: string = DEFAULT_DEVICE_ID) {
     setNowMs(Date.now());
     setReadingsLoading(false);
   }, [deviceId]);
+
+  const loadLatestOnly = useCallback(async () => {
+    const latest = await fetchLatestReading(deviceId);
+    if (latest) {
+      mergeIncomingReading(latest);
+    }
+  }, [deviceId, mergeIncomingReading]);
 
   const loadWeather = useCallback(
     async (loc: LocationInfo, forceRefresh = false) => {
@@ -186,20 +208,28 @@ export function useMasterKissanData(deviceId: string = DEFAULT_DEVICE_ID) {
     [],
   );
 
-  // Initial telemetry + 30s polling + Supabase realtime subscription
+  // Initial telemetry + 5s lightweight latest-row check + 60s full sync + Supabase realtime
   useEffect(() => {
     void loadReadings();
-    const interval = window.setInterval(() => {
+    const fastPoll = window.setInterval(() => {
+      void loadLatestOnly();
+    }, 5_000);
+    const fullSync = window.setInterval(() => {
       void loadReadings();
-    }, 30_000);
-    const unsubscribe = subscribeToSensorReadings(deviceId, () => {
-      void loadReadings();
+    }, 60_000);
+    const unsubscribe = subscribeToSensorReadings(deviceId, (reading) => {
+      if (reading) {
+        mergeIncomingReading(reading);
+      } else {
+        void loadLatestOnly();
+      }
     });
     return () => {
-      window.clearInterval(interval);
+      window.clearInterval(fastPoll);
+      window.clearInterval(fullSync);
       unsubscribe();
     };
-  }, [deviceId, loadReadings]);
+  }, [deviceId, loadReadings, loadLatestOnly, mergeIncomingReading]);
 
   // Weather fetch on location change + 15-minute refresh
   useEffect(() => {

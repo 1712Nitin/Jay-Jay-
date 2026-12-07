@@ -35,8 +35,8 @@ CREATE TABLE IF NOT EXISTS public.devices (
   label TEXT NOT NULL DEFAULT 'ESP32 Field Node',
   default_crop TEXT NOT NULL DEFAULT 'wheat' CHECK (default_crop IN ('tulsi', 'wheat')),
   soil_air_raw INTEGER NOT NULL DEFAULT 4095,
-  soil_dry_raw INTEGER NOT NULL DEFAULT 4075,
-  soil_wet_raw INTEGER NOT NULL DEFAULT 1900,
+  soil_dry_raw INTEGER NOT NULL DEFAULT 4000,
+  soil_wet_raw INTEGER NOT NULL DEFAULT 1500,
   is_active BOOLEAN NOT NULL DEFAULT TRUE,
   is_demo_device BOOLEAN NOT NULL DEFAULT FALSE,
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
@@ -92,7 +92,7 @@ BEGIN
     NEW.farm_id := v_farm_id;
   END IF;
 
-  -- For real ESP32 inserts (non-simulated), enforce authoritative timestamp & 10s rate guard
+  -- For real ESP32 inserts (non-simulated), enforce authoritative timestamp & 2s rate guard
   IF NEW.is_simulated = FALSE AND COALESCE(auth.role(), current_user) = 'anon' THEN
     NEW.created_at := now();
 
@@ -100,10 +100,10 @@ BEGIN
     FROM public.sensor_readings
     WHERE device_id = NEW.device_id
       AND is_simulated = FALSE
-      AND created_at > (now() - INTERVAL '10 seconds');
+      AND created_at > (now() - INTERVAL '2 seconds');
 
     IF v_last_insert IS NOT NULL THEN
-      RAISE EXCEPTION 'Rate limit: readings must be at least 10 seconds apart';
+      RAISE EXCEPTION 'Rate limit: readings must be at least 2 seconds apart';
     END IF;
   END IF;
 
@@ -218,12 +218,27 @@ VALUES (
   'ESP32 DevKit V1 — Exhibition Plot 01',
   'wheat',
   4095,
-  4075,
-  1900,
+  4000,
+  1500,
   TRUE,
   TRUE
 )
-ON CONFLICT (device_id) DO NOTHING;
+ON CONFLICT (device_id) DO UPDATE SET
+  soil_air_raw = EXCLUDED.soil_air_raw,
+  soil_dry_raw = EXCLUDED.soil_dry_raw,
+  soil_wet_raw = EXCLUDED.soil_wet_raw;
 
--- Optional: To enable instant push updates alongside 30s polling,
--- toggle Realtime ON for "sensor_readings" in Supabase Dashboard -> Database -> Publications.
+-- Enable instant Realtime push updates for sensor_readings (safe to re-run)
+DO $$
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1
+    FROM pg_publication_tables
+    WHERE pubname = 'supabase_realtime'
+      AND schemaname = 'public'
+      AND tablename = 'sensor_readings'
+  ) THEN
+    ALTER PUBLICATION supabase_realtime ADD TABLE public.sensor_readings;
+  END IF;
+END
+$$;

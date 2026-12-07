@@ -210,9 +210,9 @@ export function SystemSetupView({
               <div className="mt-2 flex flex-wrap gap-2">
                 {[
                   { label: 'Air (4095)', val: '4095' },
-                  { label: 'Very dry (4075)', val: '4075' },
-                  { label: 'Tulsi wet (2400)', val: '2400' },
-                  { label: 'Wheat wet (2000)', val: '2000' },
+                  { label: 'Very dry (4000)', val: '4000' },
+                  { label: 'Mid 50% (2750)', val: '2750' },
+                  { label: 'Wet 100% (1500)', val: '1500' },
                 ].map((preset) => (
                   <button
                     key={preset.val}

@@ -231,9 +231,42 @@ export function clearLocalDemoReadings(): void {
   }
 }
 
+export async function fetchLatestReading(
+  deviceId: string = DEFAULT_DEVICE_ID,
+): Promise<SensorReading | null> {
+  const client = getSupabaseClient();
+  if (!client) return null;
+
+  try {
+    const { data, error } = await client
+      .from('sensor_readings')
+      .select(
+        'id, created_at, device_id, soil_raw, soil_moisture, light_lux, light_source, is_simulated',
+      )
+      .eq('device_id', deviceId)
+      .order('created_at', { ascending: false })
+      .limit(1)
+      .maybeSingle();
+
+    if (error || !data) return null;
+    return {
+      id: data.id,
+      created_at: data.created_at,
+      device_id: data.device_id,
+      soil_raw: Number(data.soil_raw),
+      soil_moisture: Number(data.soil_moisture),
+      light_lux: data.light_lux !== null ? Number(data.light_lux) : null,
+      light_source: data.light_source,
+      is_simulated: Boolean(data.is_simulated),
+    };
+  } catch {
+    return null;
+  }
+}
+
 export function subscribeToSensorReadings(
   deviceId: string,
-  onNewReading: () => void,
+  onNewReading: (reading: SensorReading | null) => void,
 ): () => void {
   const client = getSupabaseClient();
   if (!client) return () => {};
@@ -248,8 +281,27 @@ export function subscribeToSensorReadings(
         table: 'sensor_readings',
         filter: `device_id=eq.${deviceId}`,
       },
-      () => {
-        onNewReading();
+      (payload) => {
+        const row = payload?.new as Record<string, unknown> | undefined;
+        if (row && typeof row.created_at === 'string' && row.soil_raw !== undefined) {
+          onNewReading({
+            id: (row.id as number | string | undefined) ?? `rt-${Date.now()}`,
+            created_at: row.created_at,
+            device_id: typeof row.device_id === 'string' ? row.device_id : deviceId,
+            soil_raw: Number(row.soil_raw),
+            soil_moisture: Number(row.soil_moisture),
+            light_lux: row.light_lux !== null && row.light_lux !== undefined ? Number(row.light_lux) : null,
+            light_source:
+              row.light_source === 'bh1750' ||
+              row.light_source === 'open_meteo_fallback' ||
+              row.light_source === 'unavailable'
+                ? row.light_source
+                : 'open_meteo_fallback',
+            is_simulated: Boolean(row.is_simulated),
+          });
+          return;
+        }
+        onNewReading(null);
       },
     )
     .subscribe();
